@@ -2,7 +2,7 @@
 
 A packing puzzle about building an Ethereum block. You have 12 seconds to fit in the transactions that pay the most.
 
-**Try it:** https://oma-afox.github.io/arthur-fox-consulting/experiments/block-builder/
+**Try it:** https://afox.im/experiments/block-builder/
 
 ## How it works
 
