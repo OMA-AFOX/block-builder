@@ -6,13 +6,16 @@ A packing puzzle about building an Ethereum block. You have 12 seconds to fit in
 
 ## How it works
 
-Drag transactions into the 6 by 6 block. Tap one to rotate it. Darker pieces pay more for the space they take. Fill the whole block and its fees are paid twice. A game is five blocks.
+Drag transactions into the 6 by 6 block. Tap one to rotate it. Gold pays most for the space it takes, then pink, violet and lilac. Fill the whole block and its fees are paid twice. A game is five blocks.
 
 ## Files
 
-Plain HTML, CSS and JavaScript. There is nothing to install or build.
+HTML, CSS and JavaScript. There is nothing to install or build.
 
-- `main.js`: the rules, dragging and drawing. `SHAPES`, `WEIGHT` and the constants at the top set the balance.
+- `main.js`: the rules and dragging. `SHAPES`, `WEIGHT` and the constants at the top set the balance.
+- `scene.js`: the 3D table, pieces and the chain of finished blocks.
+- `sound.js`: every sound, made on the spot.
+- `vendor/three.js`: a cut-down build of [three.js](https://threejs.org) (MIT licence).
 
 ## Run it
 
@@ -29,5 +32,5 @@ This repo has no website of its own. [arthur-fox-consulting](https://github.com/
 This is a first version. Ideas for making it better:
 
 - Special transactions, such as ones that only pay next to each other
-- Sound and a proper sealing animation
+- An endless mode where the blocks get bigger
 - Play with the keyboard
