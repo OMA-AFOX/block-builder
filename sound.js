@@ -1,7 +1,8 @@
-// Every sound is made here on the spot, so there are no audio files.
-let ctx = null, out = null, muted = false;
-export function wake() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.connect(ctx.destination); } ctx.resume(); }
-export function mute(on) { muted = on; if (out) out.gain.setTargetAtTime(on ? 0 : 1, ctx.currentTime, 0.03); }
+// The effects are made here on the spot. The tune is tune.mp3.
+import { playTune, quiet } from './music.js';
+let ctx = null, out = null, tune = null, muted = quiet('block-builder');
+export function wake() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = muted ? 0 : 1; out.connect(ctx.destination); tune = playTune(ctx, out, { length: 62.9508, volume: 0.32 }); } ctx.resume(); }
+export function mute(on) { muted = on; quiet('block-builder', on); if (out) out.gain.setTargetAtTime(on ? 0 : 1, ctx.currentTime, 0.03); }
 export const isMuted = () => muted;
 function tone(from, to, length, volume, type = 'sine', wait = 0) {
   if (!ctx) return;

@@ -16,7 +16,8 @@ HTML, CSS and JavaScript. There is nothing to install or build.
 
 - `main.js`: the rules and dragging. `SHAPES`, `WEIGHT` and the constants at the top set the balance.
 - `scene.js`: the 3D table, pieces and the chain of finished blocks.
-- `sound.js`: every sound, made on the spot.
+- `sound.js`: the effects, made on the spot.
+- `music.js` and `tune.mp3`: the background tune, made with the program behind [Tailwind](https://github.com/OMA-AFOX/tailwind)'s soundtrack (`soundtrack/games.py` there).
 - `vendor/three.js`: a cut-down build of [three.js](https://threejs.org) (MIT licence).
 
 ## Run it

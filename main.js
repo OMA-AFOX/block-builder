@@ -151,7 +151,7 @@ function tick(now) {
   world?.draw(now, dt, s.playing); if (s.playing) { nameThings(); if (now > litUntil && !drag) light('pick', now); } requestAnimationFrame(tick);
 }
 $('go').addEventListener('click', start);
-$('sound').addEventListener('click', (e) => { sound.mute(!sound.isMuted()); e.currentTarget.textContent = sound.isMuted() ? 'Sound off' : 'Sound on'; e.currentTarget.blur(); });
+$('sound').addEventListener('click', (e) => { sound.mute(!sound.isMuted()); e.currentTarget.textContent = sound.isMuted() ? 'Sound off' : 'Sound on'; e.currentTarget.blur(); }); if (sound.isMuted()) $('sound').textContent = 'Sound off';
 s.pool = Array.from({ length: POOL }, newTx); resize(); drawPool(); requestAnimationFrame(tick);
 
 // A half-built block to look at behind the title
