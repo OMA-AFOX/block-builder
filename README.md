@@ -6,6 +6,8 @@ A packing puzzle about building an Ethereum block. You have 12 seconds to fit in
 
 ## How it works
 
+The labels and the guide beside the board explain how this mirrors the real thing: transactions wait, someone picks the ones worth including, and every 12 seconds the block is sealed and joins the chain.
+
 Drag transactions into the 6 by 6 block. Tap one to rotate it. Gold pays most for the space it takes, then pink, violet and lilac. Fill the whole block and its fees are paid twice. A game is five blocks.
 
 ## Files

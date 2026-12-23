@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Block Builder</title>
-    <meta name="description" content="Twelve seconds to pack the best-paying transactions into a block." />
+    <meta name="description" content="Every 12 seconds Ethereum adds a block to its chain. Choose which transactions go in." />
     <meta name="theme-color" content="#22124f" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="stylesheet" href="./style.css" />
@@ -17,15 +17,30 @@
     <div class="hud">
       <div class="stats">
         <div><span>Block</span><b id="block">1 / 5</b></div>
+        <div><span>Full</span><b id="fill">0%</b></div>
         <div><span>Fees</span><b id="score">0</b></div>
         <div><span>Best</span><b id="best">0</b></div>
       </div>
       <div class="clock"><i id="clock"></i></div>
     </div>
+    <div id="names" aria-hidden="true"><span id="waiting">Waiting transactions</span></div>
+    <aside id="guide" aria-live="polite">
+      <h2>You’re building Ethereum</h2>
+      <ol>
+        <li id="step-pick"><b>Transactions wait here</b><span>People sending money and swapping coins. The number is the fee each one offers.</span></li>
+        <li id="step-pack"><b>You choose who gets in</b><span>Space is limited, so pack in the best fees you can.</span></li>
+        <li id="step-seal"><b>The block joins the chain</b><span>Every 12 seconds it’s sealed for good, and a new one starts.</span></li>
+      </ol>
+    </aside>
     <p class="hint">Drag to place. Tap to rotate.</p>
     <section class="panel" id="panel">
       <h1 id="title">Block Builder</h1>
-      <p id="text">Fill the block before 12 seconds run out. Gold pays most, then pink, violet and lilac. A full block pays double.</p>
+      <p id="text">Every 12 seconds, Ethereum adds a new block of transactions to its chain. Someone has to choose what goes in. For the next five blocks, that’s you.</p>
+      <ul id="how">
+        <li>Each piece is a transaction. Bigger ones take up more of the block.</li>
+        <li>Gold pays the best fees, then pink, violet and lilac.</li>
+        <li>Fill a block completely and you earn its fees twice.</li>
+      </ul>
       <button id="go" type="button">Start building</button>
     </section>
     <script type="module" src="./main.js"></script>

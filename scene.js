@@ -44,7 +44,7 @@ export function makeScene(canvas, SIZE) {
   // Text that pops up where fees land
   const pops = [];
   function pop(text, x, z, colour = '#ffffff', big = 1) {
-    const c = document.createElement('canvas'); c.width = 384; c.height = 128; const g = c.getContext('2d'); g.font = '900 84px ui-rounded, "SF Pro Rounded", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.lineJoin = 'round'; g.strokeStyle = '#1a0d42'; g.strokeText(text, 192, 66); g.fillStyle = colour; g.fillText(text, 192, 66);
+    const c = document.createElement('canvas'); c.width = 384; c.height = 128; const g = c.getContext('2d'); const face = (px) => { g.font = `900 ${px}px ui-rounded, "SF Pro Rounded", system-ui, sans-serif`; }; face(84); face(84 * Math.min(1, 350 / g.measureText(text).width)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.lineJoin = 'round'; g.strokeStyle = '#1a0d42'; g.strokeText(text, 192, 66); g.fillStyle = colour; g.fillText(text, 192, 66);
     const map = new CanvasTexture(c); map.colorSpace = SRGBColorSpace; const o = new Mesh(new PlaneGeometry(3 * big, big), new MeshBasicMaterial({ map, transparent: true, depthTest: false, toneMapped: false })); o.position.set(x, 1.4, z); o.renderOrder = 5; o.quaternion.copy(camera.quaternion); scene.add(o); pops.push({ o, t: 0 });
   }
   const bits = new InstancedMesh(new RoundedBoxGeometry(0.16, 0.16, 0.16, 1, 0.03), new MeshStandardMaterial({ roughness: 0.4, emissiveIntensity: 0.2 }), 160); bits.frustumCulled = false; bits.castShadow = true; scene.add(bits);
@@ -67,6 +67,8 @@ export function makeScene(canvas, SIZE) {
     box.add(lid, base); scene.add(box); flying = { box, lid, t: 0, full, onDone };
   }
   function clearChain() { chain.forEach((c) => scene.remove(c)); chain = []; }
+  // The chain didn't start with you: an older block trails off the edge of the screen
+  const older = new Group(), oldLink = new Mesh(new TorusGeometry(0.3, 0.09, 8, 18).rotateX(Math.PI / 2), rim); { const size = (SIZE + 0.35) * 0.29, b = new Mesh(new RoundedBoxGeometry(size, 0.3, size, 3, 0.05), new MeshStandardMaterial({ color: '#7f68cf', roughness: 0.5 })); b.castShadow = true; older.add(b); scene.add(older, oldLink); }
   const slot = (i) => (wide < 0.95 ? { x: -3.1 + i * 1.95, y: 0, z: -HALF - 1.75 } : { x: -HALF - 4.1 + (i % 2) * 0.3, y: 0.3, z: 4.6 - i * 2.75 });
 
   // Where a finger or mouse is pointing, on a flat sheet at height y
@@ -84,7 +86,7 @@ export function makeScene(canvas, SIZE) {
     const lift = tall ? 0.95 : 0.86, cz = tall ? 0.9 : 1.5; camera.home = new Vector3(0, d * Math.sin(lift * 1.2), cz + d * Math.cos(lift * 1.2)); camera.aim = new Vector3(0, 0, cz); camera.position.copy(camera.home); camera.lookAt(camera.aim); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
     space = tall ? { step: 1.92, z: HALF + 1.95, k: 0.7 } : { step: 2.75, z: HALF + 2.0, k: 1 };
     pads.forEach((p, i) => { p.o.scale.setScalar(space.k); p.o.position.set((i - 1.5) * space.step, -0.52, space.z); });
-    chain.forEach((c, i) => Object.assign(c.position, slot(i)));
+    chain.forEach((c, i) => Object.assign(c.position, slot(i))); const a = slot(-1), z = slot(0); older.position.set(a.x, 0.1, a.z); oldLink.position.set((a.x + z.x) / 2, 0.15, (a.z + z.z) / 2);
   }
 
   function draw(now, dt, playing) {
@@ -107,5 +109,7 @@ export function makeScene(canvas, SIZE) {
     renderer.render(scene, camera);
   }
   const tmp = new Vector3();
-  return { draw, resize, setPool, place, seal, clearBoard, clearChain, point, padAt, setDrag, showSpots, pop, labels, HALF };
+  /** Where to write names on the screen: above the waiting pieces, and under each block in the chain */
+  const marks = () => ({ waiting: toScreen(new Vector3(pads[0].o.position.x - 1.25 * space.k, 0, space.z - 1.45 * space.k)), chain: chain.map((_, i) => { const p = slot(i); return wide < 0.95 ? toScreen(new Vector3(p.x, 0, p.z - 1)) : toScreen(new Vector3(p.x - 1.3, 0, p.z)); }) });
+  return { draw, marks, resize, setPool, place, seal, clearBoard, clearChain, point, padAt, setDrag, showSpots, pop, labels, HALF };
 }

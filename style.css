@@ -5,8 +5,8 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: non
 .home, #sound { position: fixed; top: calc(14px + env(safe-area-inset-top)); font: inherit; font-size: 14px; color: #c9bcff; padding: 8px 0; text-decoration: none; background: none; border: 0; cursor: pointer; z-index: 2; }
 .home { left: 18px; } #sound { right: 18px; }
 .home:hover, #sound:hover { color: #fff; }
-.hud { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 260px)); pointer-events: none; opacity: 0; transition: opacity .3s; }
-.playing .hud, .playing .hint, .playing #tags { opacity: 1; }
+.hud { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(480px, calc(100vw - 260px)); pointer-events: none; opacity: 0; transition: opacity .3s; }
+.playing :is(.hud, .hint, #tags, #names, #guide) { opacity: 1; }
 .stats { display: flex; justify-content: space-between; }
 .stats div { display: flex; align-items: baseline; gap: 8px; }
 .stats span { font-size: 13px; color: #c9bcff; } .stats b { font-size: 25px; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -15,8 +15,12 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: non
 .clock.low i { background: #ff5470; } .clock.low { animation: throb .4s infinite alternate; }
 @keyframes throb { to { transform: scaleY(1.45); } }
 #tags { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
-#tags b { position: absolute; left: 0; top: 0; padding: 1px 11px; border-radius: 20px; font-size: 16px; color: #1a0d42; }
+#tags b { white-space: nowrap; position: absolute; left: 0; top: 0; padding: 1px 11px; border-radius: 20px; font-size: 16px; color: #1a0d42; }
 #tags .fee-1 { background: #cdbcff; } #tags .fee-2 { background: #a98cff; } #tags .fee-3 { background: #ff8abb; } #tags .fee-4 { background: #ffc233; }
+#tags span { font-weight: 600; }
+#names { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; } #names span { position: absolute; left: 0; top: 0; font-size: 15px; line-height: 1.25; color: #ded5ff; text-shadow: 0 1px 6px #1a0d42; white-space: nowrap; } #names .joined { text-align: right; font-size: 14px; }
+#guide { position: fixed; right: max(18px, 2.4vw); top: 50%; transform: translateY(-56%); width: min(268px, 21vw); pointer-events: none; opacity: 0; transition: opacity .3s; } #guide h2 { margin: 0 0 12px; font-size: 19px; line-height: 1.2; }
+#guide ol { margin: 0; padding: 0; list-style: none; } #guide li { padding: 12px 15px; margin-bottom: 8px; border-radius: 14px; background: #1a0d4266; color: #c9bcff; transition: background .25s, color .25s; } #guide b { display: block; font-size: 16px; line-height: 1.3; } #guide li span { display: block; margin-top: 3px; font-size: 14.5px; font-weight: 600; line-height: 1.4; } #guide .on { background: #fff; color: #3b2388; } #guide .on b { color: #1a0d42; }
 .hint { position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 14px; color: #c9bcff; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .panel { position: fixed; left: 50%; top: 0; bottom: 0; transform: translateX(-50%); width: min(620px, calc(100vw - 32px)); padding: 11vh 0 max(9vh, 56px); display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; text-shadow: 0 3px 18px #1a0d42, 0 1px 5px #1a0d42; z-index: 1; }
 .panel::before { content: ""; position: fixed; inset: 0 -100vw; background: linear-gradient(rgba(34, 18, 79, .86), rgba(34, 18, 79, .1) 55%, rgba(34, 18, 79, .7)); z-index: -1; }
@@ -24,7 +28,12 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: non
 .panel[hidden] { display: none; }
 h1 { margin: 0 0 12px; font-size: clamp(50px, 11vw, 92px); line-height: .95; letter-spacing: -.03em; font-weight: 900; text-wrap: balance; }
 .panel p { margin: 0; font-size: 18px; max-width: 27em; font-weight: 600; }
+#how { margin: 16px 0 0; padding: 14px 20px 14px 38px; text-align: left; font-size: 16.5px; font-weight: 600; background: #1a0d42b3; border-radius: 16px; text-shadow: none; } #how li + li { margin-top: 6px; } #how[hidden] { display: none; }
 .panel button { margin-top: auto; font: inherit; font-size: 20px; color: #2b1500; background: #ffc233; border: 0; border-radius: 18px; padding: 15px 34px; cursor: pointer; box-shadow: 0 6px 0 #b27a00; }
 .panel button:hover { background: #ffd05c; } .panel button:active { transform: translateY(4px); box-shadow: 0 2px 0 #b27a00; }
 :is(button, a):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 @media (max-width: 620px) { .hud { top: calc(52px + env(safe-area-inset-top)); width: calc(100vw - 40px); } }
+/* Not enough room beside the board: the guide becomes one line under the pieces */
+@media (max-width: 1080px), (max-aspect-ratio: 13/10) { #guide { left: 20px; right: 20px; top: auto; bottom: calc(44px + env(safe-area-inset-bottom)); transform: none; width: auto; max-width: 440px; margin: 0 auto; } #guide h2, #guide li:not(.on) { display: none; } #guide li { margin: 0; padding: 9px 14px; text-align: center; } #guide li span { margin: 0; } }
+@media (max-width: 1080px) and (min-aspect-ratio: 13/10) { #guide { display: none; } }
+@media (max-width: 620px) { .stats b { font-size: 21px; } #names .joined { font-size: 11.5px; text-align: center; } #tags b { font-size: 13px; padding: 1px 7px; } #how { font-size: 15px; } .panel p { font-size: 16.5px; } .panel { padding-top: 8.5vh; } }
