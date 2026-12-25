@@ -1,6 +1,7 @@
 // Block Builder: a tiny packing puzzle about building an Ethereum block. The rules live here, the 3D table is in scene.js.
 import { makeScene } from './scene.js';
 import * as sound from './sound.js';
+import { pausing } from './pause.js';
 import { arcade } from './scores.js';
 
 // Every run starts from one random number and keeps a list of moves, so the scoreboard can play it again to check it.
@@ -136,9 +137,11 @@ addEventListener('pointerup', (e) => {
 addEventListener('pointercancel', endDrag);
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
+const pause = pausing({ can: () => s.playing, change: endDrag, cover: true });
 let last = 0, beep = 0;
 function tick(now) {
-  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; if (pause.on) { world?.draw(now, 0, true); return; }
   if (s.playing) {
     if (s.sealing) { s.sealing -= dt; if (s.sealing <= 0) afterSeal(); }
     else {
@@ -148,7 +151,7 @@ function tick(now) {
     }
     if (s.shown !== s.total) { s.shown = Math.min(s.total, s.shown + Math.max(1, Math.ceil((s.total - s.shown) * 0.2))); $('score').textContent = s.shown; }
   }
-  world?.draw(now, dt, s.playing); if (s.playing) { nameThings(); if (now > litUntil && !drag) light('pick', now); } requestAnimationFrame(tick);
+  world?.draw(now, dt, s.playing); if (s.playing) { nameThings(); if (now > litUntil && !drag) light('pick', now); }
 }
 $('go').addEventListener('click', start);
 $('sound').addEventListener('click', (e) => { sound.mute(!sound.isMuted()); e.currentTarget.textContent = sound.isMuted() ? 'Sound off' : 'Sound on'; e.currentTarget.blur(); }); if (sound.isMuted()) $('sound').textContent = 'Sound off';
